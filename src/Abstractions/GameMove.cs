@@ -4,10 +4,10 @@ using MessagePack;
 namespace BoardGames.Abstractions;
 
 [MessagePackObject(true)]
-[Union(0, typeof(MnkGameMove))]
-[Union(1, typeof(RpsMove))]
-[Union(2, typeof(ConnectFourMove))]
-[Union(3, typeof(ReversiMove))]
+[UnionTag(typeof(MnkGameMove), 0)]
+[UnionTag(typeof(RpsMove), 1)]
+[UnionTag(typeof(ConnectFourMove), 2)]
+[UnionTag(typeof(ReversiMove), 3)]
 public abstract partial record GameMove
 {
     public int PlayerIndex { get; init; }
